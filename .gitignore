@@ -1,0 +1,17 @@
+.DS_Store
+
+# Keep the GitHub Pages deploy small: only publish assets referenced by index.html.
+product-photos/**
+!product-photos/
+!product-photos/iphone-16-pro-max.jpg
+!product-photos/macbook-air-m5.png
+!product-photos/airpods-pro-3.png
+!product-photos/ipad-air-13-m4.png
+!product-photos/iphone-16-pro-max/
+!product-photos/iphone-16-pro-max/21-apple-iphone-16-pro-hero-240909-lp.jpg
+!product-photos/iphone-16-pro-max/15-apple-iphone-16-pro-finish-lineup-240909-big.jpg
+!product-photos/iphone-16-pro-max/card-hero.jpg
+!product-photos/airpods-max-2/
+!product-photos/airpods-max-2/07-audio-airpod-max.jpg
+!product-photos/airtag-4/
+!product-photos/airtag-4/05-airtag-findmy-202601.jpg

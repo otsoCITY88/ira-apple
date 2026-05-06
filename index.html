@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINGSTORE — Apple-style (v5)</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C89632;
+    --black: #1D1D1F;
+    --white: #FFFFFF;
+    --bg: #FBFBFD;
+    --bg-2: #F5F5F7;
+    --txt: #1D1D1F;
+    --txt-2: #6E6E73;
+    --txt-3: #86868B;
+    --line: #D2D2D7;
+    --line-soft: #E8E8ED;
+    --link: #C89632;
+    --cta: #1D1D1F;
+    --cta-hover: #3A3A3D;
+    --t: 0.3s cubic-bezier(0.28, 0.16, 0.22, 1);
+    --san: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--san);
+    color: var(--txt); background: var(--white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.47;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; }
+
+  /* ================= NAV (Apple-style topbar) ================= */
+  .nav {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--line-soft);
+    position: sticky; top: 0; z-index: 100;
+    height: 48px;
+  }
+  .nav__inner {
+    max-width: 1024px; margin: 0 auto; padding: 0 22px;
+    display: flex; justify-content: space-between; align-items: center; height: 100%;
+  }
+  .nav__logo {
+    font-family: var(--san); font-weight: 800; font-size: 17px; letter-spacing: 0.02em;
+    color: var(--txt);
+  }
+  .nav__logo .gold { color: var(--gold); }
+  .nav__list { display: flex; gap: 28px; align-items: center; }
+  .nav__link {
+    font-size: 12px; color: var(--txt); opacity: 0.8;
+    transition: opacity var(--t);
+  }
+  .nav__link:hover { opacity: 1; }
+  .nav__icons { display: flex; gap: 18px; align-items: center; }
+  .nav__icon { color: var(--txt); opacity: 0.85; }
+  .nav__icon:hover { opacity: 1; }
+  .nav__icon svg { width: 18px; height: 18px; }
+
+  /* ================= HERO (Apple "BIG" type) ================= */
+  .hero {
+    background: var(--white); text-align: center;
+    padding: 46px 22px 0;
+    overflow: hidden;
+  }
+  .hero__eyebrow {
+    font-size: 13px; font-weight: 500;
+    color: var(--txt-2); letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+  .hero__title {
+    font-family: var(--san);
+    font-size: clamp(54px, 8.8vw, 88px); font-weight: 600;
+    line-height: 1.02; letter-spacing: 0;
+    color: var(--txt); margin-bottom: 8px;
+  }
+  .hero__title .gold { color: var(--gold); font-weight: 600; }
+  .hero__sub {
+    font-size: clamp(20px, 2.5vw, 26px); font-weight: 400; line-height: 1.16;
+    color: var(--txt); letter-spacing: 0; margin-bottom: 18px;
+    max-width: 640px; margin-left: auto; margin-right: auto;
+  }
+  .hero__sub .gold { color: var(--gold); font-weight: 500; }
+  .hero__price {
+    font-size: 18px; color: var(--txt); margin-bottom: 18px;
+    font-weight: 400;
+  }
+  .hero__price .small { color: var(--txt-2); font-size: 17px; }
+  .hero__cta { display: flex; gap: 28px; justify-content: center; align-items: center; margin-bottom: 26px; }
+  .hero--dark {
+    background:
+      linear-gradient(180deg, #050505 0%, #000 48%, #050505 100%);
+    color: #fff;
+    padding-bottom: 30px;
+  }
+  .hero--dark .hero__eyebrow,
+  .hero--dark .hero__title,
+  .hero--dark .hero__sub,
+  .hero--dark .hero__price { color: #fff; }
+  .hero--dark .hero__price .small { color: rgba(255,255,255,0.66); }
+  .hero--dark .hero__slide img {
+    mix-blend-mode: normal;
+    border-radius: 10px;
+  }
+  .product-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  .btn-link-blue {
+    color: var(--link); font-size: 17px; font-weight: 500;
+    transition: opacity var(--t);
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .btn-link-blue::after { content: '›'; font-size: 22px; line-height: 0; transform: translateY(1px); }
+  .btn-link-blue:hover { opacity: 0.7; }
+  .airpods-max .btn-link-blue {
+    color: #18364A;
+    font-weight: 600;
+  }
+  .airpods-max .btn-link-blue:hover {
+    color: #0C2538;
+    opacity: 1;
+  }
+  .btn-pill {
+    background: var(--cta); color: #fff;
+    font-size: 17px; font-weight: 500;
+    padding: 9px 24px 11px; border-radius: 100px;
+    border: 0; transition: background var(--t);
+  }
+  .btn-pill:hover { background: var(--cta-hover); }
+  .btn-pill--gold { background: var(--gold); color: #fff; }
+  .btn-pill--gold:hover { background: #B8862A; }
+  .btn-pill--dark { background: var(--black); }
+  .btn-pill--dark:hover { background: #3A3A3D; }
+
+  /* HERO product visual */
+  .hero__visual {
+    width: 100%; max-width: 1040px; margin: 0 auto;
+    aspect-ratio: auto;
+    position: relative;
+    display: grid; place-items: center;
+  }
+  .iphone-mock {
+    width: 38%; aspect-ratio: 9/19; border-radius: 44px;
+    background: linear-gradient(155deg, #2C2C2E 0%, #1C1C1E 60%, #0A0A0A 100%);
+    box-shadow:
+      0 60px 100px -30px rgba(0,0,0,0.45),
+      0 30px 60px -20px rgba(0,0,0,0.3),
+      inset 0 1.5px 0 rgba(255,255,255,0.08),
+      inset 0 -2px 0 rgba(0,0,0,0.5);
+    position: relative; overflow: hidden;
+  }
+  .iphone-mock::before { /* dynamic island */
+    content: ''; position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+    width: 32%; height: 22px; background: #050505; border-radius: 14px; z-index: 3;
+  }
+  .iphone-mock::after { /* screen */
+    content: ''; position: absolute; inset: 8px; border-radius: 36px;
+    background:
+      radial-gradient(120% 70% at 50% 0%, rgba(200,150,50,0.16), transparent 65%),
+      linear-gradient(170deg, #0F0F12 0%, #050507 100%);
+  }
+  .iphone-mock__cam {
+    position: absolute; top: 18px; left: 18px;
+    width: 26%; aspect-ratio: 1; border-radius: 26%;
+    background: linear-gradient(155deg, #1A1A1C, #0A0A0A);
+    box-shadow: inset 0 0 0 1px rgba(200,150,50,0.18), inset 0 0 20px rgba(0,0,0,0.6);
+    z-index: 2;
+  }
+  .iphone-mock__cam::before, .iphone-mock__cam::after {
+    content: ''; position: absolute; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #2A2A2C, #050507);
+    box-shadow: inset 0 0 0 2px rgba(200,150,50,0.1);
+  }
+  .iphone-mock__cam::before { width: 38%; aspect-ratio: 1; top: 12%; left: 12%; }
+  .iphone-mock__cam::after { width: 38%; aspect-ratio: 1; bottom: 12%; right: 12%; }
+
+  /* ================= TILES (Apple grid 2x2) ================= */
+  .tiles { background: var(--bg-2); padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: none; }
+  .tile {
+    background: var(--white); border-radius: 18px;
+    padding: 56px 48px 0; text-align: center; min-height: 620px;
+    display: flex; flex-direction: column; align-items: center;
+    position: relative; overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.28, 0.16, 0.22, 1),
+                box-shadow 0.5s cubic-bezier(0.28, 0.16, 0.22, 1),
+                opacity 0.4s cubic-bezier(0.28, 0.16, 0.22, 1);
+    cursor: pointer;
+  }
+  /* Золотая обводка-индикатор при hover */
+  .tile::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 18px;
+    border: 2px solid transparent;
+    pointer-events: none;
+    transition: border-color 0.4s cubic-bezier(0.28, 0.16, 0.22, 1);
+  }
+  /* Тонкая полоса-индикатор сверху */
+  .tile::before {
+    content: '';
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 0; height: 3px;
+    background: var(--gold);
+    border-radius: 0 0 3px 3px;
+    transition: width 0.5s cubic-bezier(0.28, 0.16, 0.22, 1);
+    z-index: 2;
+  }
+  /* Активная плитка — поднимается, обводка золотом, полоса сверху */
+  .tile:hover {
+    transform: translateY(-4px) scale(1);
+    box-shadow: 0 24px 60px -20px rgba(29,29,31,0.18),
+                0 8px 24px -8px rgba(200,150,50,0.15);
+  }
+  .tile:hover::after { border-color: rgba(200,150,50,0.35); }
+  .tile:hover::before { width: 56px; }
+
+  /* Тёмная плитка — обводка светлее золота */
+  .tile.tile--dark:hover::after { border-color: rgba(200,150,50,0.6); }
+
+  /* Hero CTA — индикатор фокуса */
+  .hero__cta .btn-pill,
+  .tile__cta .btn-pill,
+  .story__cta .btn-pill {
+    position: relative;
+  }
+  .hero__cta .btn-pill::after,
+  .tile__cta .btn-pill::after,
+  .story__cta .btn-pill::after {
+    content: '';
+    position: absolute; inset: -4px;
+    border-radius: 100px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease, inset 0.3s ease;
+    pointer-events: none;
+  }
+  .hero__cta .btn-pill:hover::after,
+  .tile__cta .btn-pill:hover::after,
+  .story__cta .btn-pill:hover::after {
+    border-color: rgba(200,150,50,0.4);
+    inset: -6px;
+  }
+
+  /* Nav-link active indicator */
+  .nav__link { position: relative; padding: 6px 0; }
+  .nav__link::after {
+    content: '';
+    position: absolute; left: 50%; bottom: -2px;
+    width: 0; height: 2px; background: var(--gold);
+    transform: translateX(-50%);
+    transition: width 0.3s cubic-bezier(0.28, 0.16, 0.22, 1);
+  }
+  .nav__link:hover::after { width: 100%; }
+  .tile--dark { background: var(--black); color: #fff; }
+  .tile--dark .tile__sub { color: rgba(255,255,255,0.7); }
+  .tile--dark .btn-pill { background: var(--white); color: var(--black); }
+  .tile--dark .btn-pill:hover { background: #f0f0f0; }
+  .tile__brand {
+    font-size: 14px; font-weight: 600; letter-spacing: 0.16em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
+    min-height: 18px; display: flex; align-items: center; justify-content: center;
+  }
+  .tile__title {
+    font-size: 48px; font-weight: 600; line-height: 1.05; letter-spacing: 0;
+    margin-bottom: 6px; min-height: 102px;
+    display: flex; align-items: center; justify-content: center; text-wrap: balance;
+  }
+  .tile__title .gold { color: var(--gold); }
+  .tile__sub {
+    font-size: 21px; line-height: 1.2; color: var(--txt-2);
+    letter-spacing: 0; margin-bottom: 4px;
+    max-width: 360px; min-height: 50px;
+    display: flex; align-items: center; justify-content: center;
+    column-gap: 0.16em; row-gap: 0; flex-wrap: wrap; text-wrap: balance;
+  }
+  .tile__price {
+    font-size: 17px; color: var(--txt-2); margin-top: 4px; margin-bottom: 22px;
+    min-height: 22px; display: flex; align-items: center; justify-content: center;
+  }
+  .tile--dark .tile__price { color: rgba(255,255,255,0.55); }
+  .tile__cta {
+    display: flex; gap: 28px; align-items: center; justify-content: center;
+    min-height: 48px; margin-bottom: 36px;
+  }
+  .tile__visual {
+    flex: 1; width: calc(100% + 96px); min-height: 220px;
+    margin: 8px -48px 0; padding: 0 18px 28px;
+    display: flex; align-items: flex-end; justify-content: center;
+    position: relative;
+  }
+  .tile__visual .product-photo {
+    width: min(var(--tile-photo-width, 100%), var(--tile-photo-max, 640px));
+    max-width: none; height: auto; object-fit: contain;
+    border-radius: var(--tile-photo-radius, 12px);
+    transform: translateY(var(--tile-photo-y, 0));
+    filter: drop-shadow(0 22px 34px rgba(29,29,31,0.1));
+  }
+  .tile--dark .tile__visual .product-photo {
+    filter: drop-shadow(0 28px 52px rgba(0,0,0,0.35));
+  }
+  .tile-photo--mac { --tile-photo-width: 100%; --tile-photo-max: 620px; --tile-photo-radius: 12px; }
+  .tile-photo--iphone { --tile-photo-width: 98%; --tile-photo-max: 620px; --tile-photo-radius: 14px; }
+  .tile-photo--airpods { --tile-photo-width: 96%; --tile-photo-max: 560px; --tile-photo-radius: 12px; }
+  .tile-photo--ipad { --tile-photo-width: 96%; --tile-photo-max: 560px; --tile-photo-radius: 12px; }
+  .airpods-max__image { display: none; }
+
+  /* product mocks for tiles */
+  .mock-mac {
+    width: 80%; aspect-ratio: 16/10; border-radius: 8px;
+    background: linear-gradient(160deg, #C0C0C5 0%, #909095 60%, #6A6A70 100%);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .mock-mac::before {
+    content: ''; position: absolute; inset: 6px 6px 22px;
+    background: linear-gradient(170deg, #050507 0%, #1A1A1C 100%); border-radius: 4px;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.4);
+  }
+  .mock-mac::after {
+    content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+    width: 14%; height: 6px; background: rgba(0,0,0,0.15); border-radius: 0 0 6px 6px;
+  }
+
+  .mock-watch {
+    width: 50%; aspect-ratio: 8/10; border-radius: 38px;
+    background: linear-gradient(160deg, #2A2A2C 0%, #050507 100%);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .mock-watch::before {
+    content: ''; position: absolute; inset: 12% 10%; border-radius: 26px;
+    background:
+      radial-gradient(80% 50% at 50% 0%, rgba(200,150,50,0.18), transparent 60%),
+      linear-gradient(170deg, #0A0A0C, #050507);
+    box-shadow: inset 0 0 0 1.5px rgba(200,150,50,0.18);
+  }
+  .mock-watch::after {
+    content: ''; position: absolute; right: -2%; top: 38%;
+    width: 6px; height: 24%; background: linear-gradient(90deg, #444, #222);
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* Photo blend для адаптации серых фонов в белый */
+  .photo-blend { mix-blend-mode: multiply; }
+  .photo-blend-darken { mix-blend-mode: darken; }
+
+  /* HERO carousel */
+  .hero__carousel { position: relative; width: 100%; max-width: 1040px; margin: 0 auto; }
+  .hero__slides {
+    position: relative; height: clamp(340px, 44vh, 470px);
+    isolation: isolate;
+  }
+  .hero__slides::after {
+    content: '';
+    position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%);
+    width: min(720px, 76%); height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+    z-index: 0;
+  }
+  .hero__slide {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    opacity: 0; transition: opacity 0.6s cubic-bezier(0.28, 0.16, 0.22, 1);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .hero__slide.active { opacity: 1; pointer-events: auto; }
+  .hero__slide img {
+    width: auto; height: auto;
+    max-width: var(--hero-img-w, 84%);
+    max-height: var(--hero-img-h, 96%);
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transform: translate3d(var(--hero-img-x, 0), var(--hero-img-y, 0), 0) scale(var(--hero-img-scale, 1));
+    transform-origin: center center;
+    filter: drop-shadow(0 42px 72px rgba(0,0,0,0.42));
+  }
+  .hero__slide--desert { --hero-img-w: 88%; --hero-img-h: 96%; --hero-img-y: 4px; }
+  .hero__slide--colors { --hero-img-w: 58%; --hero-img-h: 95%; --hero-img-y: 0; }
+  .hero__slide--close { --hero-img-w: 88%; --hero-img-h: 94%; --hero-img-y: 2px; }
+  .hero__dots {
+    display: flex; justify-content: center; gap: 8px;
+    margin-top: 10px;
+  }
+  .hero__dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #D2D2D7; border: 0; cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    padding: 0;
+  }
+  .hero__dot.active { background: var(--gold); transform: scale(1.3); }
+  .hero__dot:hover { background: var(--txt-2); }
+  .hero__arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 56px; height: 72px; border-radius: 0;
+    background: transparent; border: 0;
+    display: grid; place-items: center; cursor: pointer;
+    color: rgba(255,255,255,0.38);
+    opacity: 0.72;
+    transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+    z-index: 5;
+  }
+  .hero__arrow:hover {
+    background: transparent;
+    color: rgba(255,255,255,0.82);
+    opacity: 1;
+    transform: translateY(-50%) scale(1.04);
+  }
+  .hero__arrow:focus-visible {
+    outline: 1px solid rgba(255,255,255,0.34);
+    outline-offset: 6px;
+  }
+  .hero__arrow svg { width: 30px; height: 30px; color: currentColor; }
+  .hero__arrow svg path { stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; }
+  .hero__arrow--prev { left: -10px; }
+  .hero__arrow--next { right: -10px; }
+  .hero__color-name {
+    text-align: center; font-size: 13px; color: rgba(255,255,255,0.5);
+    letter-spacing: 0; margin-top: 12px; min-height: 18px;
+  }
+
+  /* ================= STORY STRIP (Apple-style image strip) ================= */
+  .story {
+    background: var(--white); padding: 110px 22px;
+    text-align: center;
+  }
+  .story__brand { font-size: 14px; font-weight: 600; letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  .story__title {
+    font-size: 56px; font-weight: 600; line-height: 1.05; letter-spacing: -0.025em;
+    margin: 0 auto 18px; max-width: 720px;
+  }
+  .story__title .gold { color: var(--gold); }
+  .story__sub {
+    font-size: 21px; color: var(--txt-2); line-height: 1.3;
+    max-width: 520px; margin: 0 auto 28px; letter-spacing: -0.012em;
+  }
+  .story__cta { display: flex; gap: 28px; justify-content: center; align-items: center; }
+
+  /* ================= LOYALTY (white minimal) ================= */
+  .loy {
+    background: var(--bg-2); padding: 110px 22px; text-align: center;
+  }
+  .loy__inner { max-width: 980px; margin: 0 auto; }
+  .loy__brand { font-size: 14px; font-weight: 600; letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  .loy__title {
+    font-size: 56px; font-weight: 600; line-height: 1.05; letter-spacing: -0.025em;
+    margin: 0 auto 18px; max-width: 720px;
+  }
+  .loy__title .gold { color: var(--gold); }
+  .loy__sub { font-size: 21px; color: var(--txt-2); line-height: 1.3; max-width: 540px; margin: 0 auto 56px; letter-spacing: -0.012em; }
+  .loy__tiers {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--line); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .loy__tier {
+    background: var(--white); padding: 40px 24px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.28, 0.16, 0.22, 1),
+                background-color 0.4s ease,
+                opacity 0.4s ease;
+    cursor: pointer;
+  }
+  .loy__tier::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--gold);
+    transform: scaleX(0); transform-origin: center;
+    transition: transform 0.5s cubic-bezier(0.28, 0.16, 0.22, 1);
+  }
+  .loy__tiers:hover .loy__tier { opacity: 0.5; }
+  .loy__tiers:hover .loy__tier:hover {
+    opacity: 1;
+    background: #FAFAFA;
+    transform: translateY(-3px);
+    z-index: 2;
+  }
+  .loy__tiers:hover .loy__tier:hover::before { transform: scaleX(1); }
+
+  /* Footer link hover — gold underline */
+  .ftr__col a {
+    position: relative;
+    background-image: linear-gradient(var(--gold), var(--gold));
+    background-size: 0 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: color 0.3s ease, background-size 0.4s cubic-bezier(0.28, 0.16, 0.22, 1);
+  }
+  .ftr__col a:hover {
+    color: var(--gold);
+    background-size: 100% 1px;
+  }
+  .loy__tier-name { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--txt-2); }
+  .loy__tier-bonus { font-size: 56px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--gold); }
+  .loy__tier-cb { font-size: 13px; color: var(--txt-2); }
+
+  /* ================= NUMBERS STRIP ================= */
+  .nums { background: var(--white); padding: 80px 22px; }
+  .nums__inner { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .nums__cell {
+    text-align: center; padding: 0 24px;
+    border-right: 1px solid var(--line-soft);
+  }
+  .nums__cell:last-child { border-right: 0; }
+  .nums__num { font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--txt); }
+  .nums__num .gold { color: var(--gold); }
+  .nums__lab { margin-top: 10px; font-size: 13px; color: var(--txt-2); }
+
+  /* ================= FOOTER (Apple-style fine print) ================= */
+  .ftr { background: var(--bg-2); color: var(--txt-2); padding: 48px 22px 24px; font-size: 12px; line-height: 1.5; }
+  .ftr__inner { max-width: 980px; margin: 0 auto; }
+  .ftr__top {
+    padding-bottom: 24px; border-bottom: 1px solid var(--line);
+    color: var(--txt-3); font-size: 12px;
+  }
+  .ftr__cols {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px;
+    padding: 24px 0; border-bottom: 1px solid var(--line);
+  }
+  .ftr__col-title { font-size: 12px; font-weight: 600; color: var(--txt); margin-bottom: 12px; }
+  .ftr__col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .ftr__col a { font-size: 12px; color: var(--txt-2); transition: color var(--t); }
+  .ftr__col a:hover { color: var(--txt); }
+  .ftr__bottom {
+    padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    color: var(--txt-3); font-size: 12px;
+  }
+  .ftr__legal { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* tiles row helpers */
+  .tiles-row-1 { grid-column: 1 / -1; }
+  .tile-wide { padding: 64px 56px 0; min-height: 640px; }
+  .tile-wide .tile__title { font-size: 64px; }
+
+  /* ================= SVG iconography ================= */
+  .ico { width: 16px; height: 16px; vertical-align: middle; }
+
+  /* small accent bar with gold */
+  .gold-line {
+    width: 32px; height: 2px; background: var(--gold);
+    display: block; margin: 0 auto 16px;
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 900px) {
+    html, body { overflow-x: hidden; }
+
+    .nav { height: auto; }
+    .nav__inner {
+      max-width: none; min-height: 48px; padding: 0 14px;
+      flex-wrap: wrap; row-gap: 0;
+    }
+    .nav__logo { font-size: 18px; }
+    .nav__icons { margin-left: auto; gap: 16px; }
+    .nav__list {
+      order: 3; width: 100%;
+      justify-content: flex-start; gap: 22px;
+      overflow-x: auto; white-space: nowrap;
+      padding: 0 0 9px;
+      scrollbar-width: none;
+    }
+    .nav__list::-webkit-scrollbar { display: none; }
+    .nav__link { flex: 0 0 auto; font-size: 12px; }
+
+    .hero { padding: 34px 16px 26px; }
+    .hero__title { font-size: clamp(50px, 13vw, 74px); line-height: 1; }
+    .hero__sub { font-size: clamp(20px, 4.2vw, 24px); margin-bottom: 16px; }
+    .hero__price { font-size: 18px; margin-bottom: 18px; }
+    .hero__price .small { display: block; margin-top: 2px; font-size: 16px; }
+    .hero__cta { gap: 18px; margin-bottom: 22px; }
+    .hero__slides { height: clamp(310px, 48vh, 450px); }
+    .hero__slide--desert { --hero-img-w: 88%; --hero-img-h: 92%; }
+    .hero__slide--colors { --hero-img-w: 76%; --hero-img-h: 90%; }
+    .hero__slide--close { --hero-img-w: 92%; --hero-img-h: 92%; }
+    .hero__arrow { width: 42px; height: 58px; color: rgba(255,255,255,0.42); }
+    .hero__arrow--prev { left: -4px; }
+    .hero__arrow--next { right: -4px; }
+    .hero__color-name { margin-top: 8px; }
+
+    .tiles { grid-template-columns: 1fr; padding: 8px; gap: 8px; }
+    .tile {
+      min-height: 570px; border-radius: 14px;
+      padding: 42px 24px 0;
+    }
+    .tile::after { border-radius: 14px; }
+    .tile__brand { font-size: 13px; min-height: 17px; margin-bottom: 6px; }
+    .tile__title {
+      font-size: clamp(42px, 11vw, 56px);
+      min-height: 86px; margin-bottom: 4px;
+    }
+    .tile__sub { font-size: 20px; min-height: 48px; }
+    .tile__price { margin-bottom: 18px; }
+    .tile__cta { gap: 22px; margin-bottom: 28px; }
+    .tile__visual {
+      width: calc(100% + 48px); min-height: 210px;
+      margin: 4px -24px 0; padding: 0 14px 22px;
+    }
+    .tile__visual .product-photo {
+      width: min(var(--tile-photo-width, 100%), var(--tile-photo-max, 620px));
+    }
+
+    .airpods-max {
+      min-height: 0 !important;
+      display: block !important;
+      background: #9DB6C4 !important;
+    }
+    .airpods-max__photo,
+    .airpods-max__shade { display: none !important; }
+    .airpods-max__inner {
+      max-width: none !important;
+      padding: 56px 18px 0 !important;
+      display: flex;
+      flex-direction: column;
+    }
+    .airpods-max__copy { max-width: 520px !important; }
+    .airpods-max__title {
+      font-size: clamp(42px, 10vw, 58px) !important;
+      letter-spacing: 0 !important;
+      overflow-wrap: break-word;
+    }
+    .airpods-max__sub { font-size: 19px !important; max-width: 420px; }
+    .airpods-max__image {
+      display: block;
+      width: 100vw;
+      max-width: 100vw;
+      height: auto;
+      margin: 28px 0 0;
+      align-self: center;
+      object-fit: contain;
+      object-position: center bottom;
+    }
+
+    .story { padding: 78px 18px !important; }
+    .story__title,
+    .loy__title {
+      font-size: clamp(40px, 9vw, 52px);
+      letter-spacing: 0;
+    }
+    .story__sub,
+    .loy__sub { font-size: 19px; }
+    .story__cta,
+    .airpods-max__cta,
+    .airtag-feature__cta {
+      flex-wrap: wrap; gap: 16px !important;
+    }
+
+    .trade-steps { grid-template-columns: repeat(2, 1fr) !important; }
+    .trade-step { padding: 28px 22px !important; }
+
+    .nums { padding: 58px 18px; }
+    .nums__inner { grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line-soft); border-radius: 16px; overflow: hidden; }
+    .nums__cell { background: var(--white); border-right: 0; padding: 28px 18px; }
+    .nums__num { font-size: 46px; }
+
+    .loy { padding: 78px 18px; }
+    .loy__tiers { grid-template-columns: repeat(2, 1fr); }
+
+    .airtag-feature { padding: 78px 18px !important; }
+    .airtag-feature__inner {
+      grid-template-columns: 1fr !important;
+      gap: 36px !important;
+    }
+    .airtag-feature__title {
+      font-size: clamp(40px, 9vw, 52px) !important;
+      letter-spacing: 0 !important;
+      overflow-wrap: break-word;
+    }
+    .airtag-feature__sub { font-size: 19px !important; letter-spacing: 0 !important; }
+    .airtag-feature__media img { max-width: min(100%, 420px) !important; }
+
+    .stores-grid { grid-template-columns: 1fr !important; }
+    .store-card { padding: 28px 24px !important; }
+
+    .ftr__cols { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  }
+
+  @media (max-width: 560px) {
+    body { font-size: 16px; letter-spacing: 0; }
+    .nav__inner { padding: 0 12px; }
+    .nav__icons { gap: 14px; }
+    .nav__list { gap: 18px; padding-bottom: 8px; }
+
+    .hero { padding: 26px 12px 22px; }
+    .hero__eyebrow { font-size: 12px; }
+    .hero__title { font-size: clamp(42px, 14vw, 58px); }
+    .hero__sub { font-size: 19px; max-width: 330px; }
+    .hero__price { font-size: 17px; }
+    .hero__price .small { font-size: 15px; }
+    .hero__cta { gap: 16px; }
+    .btn-pill { font-size: 16px; padding: 8px 20px 10px; }
+    .btn-link-blue { font-size: 16px; }
+    .hero__slides { height: 310px; }
+    .hero__slide--desert { --hero-img-w: 86%; --hero-img-h: 86%; }
+    .hero__slide--colors { --hero-img-w: 82%; --hero-img-h: 88%; }
+    .hero__slide--close { --hero-img-w: 96%; --hero-img-h: 88%; }
+    .hero__arrow { width: 36px; height: 54px; }
+    .hero__arrow svg { width: 24px; height: 24px; }
+
+    .tile {
+      min-height: 520px; padding: 36px 18px 0;
+    }
+    .tile__title {
+      font-size: clamp(38px, 13vw, 50px);
+      min-height: 78px;
+    }
+    .tile__sub { font-size: 19px; min-height: 46px; }
+    .tile__cta { gap: 18px; }
+    .tile__visual {
+      width: calc(100% + 36px); min-height: 175px;
+      margin: 2px -18px 0; padding: 0 10px 18px;
+    }
+    .tile-photo--airpods,
+    .tile-photo--ipad { --tile-photo-width: 100%; }
+
+    .airpods-max { min-height: 0 !important; }
+    .airpods-max__inner { padding: 48px 18px 0 !important; }
+    .airpods-max__brand { font-size: 12px !important; }
+    .airpods-max__title { font-size: clamp(32px, 8.5vw, 34px) !important; }
+    .airpods-max__sub { font-size: 18px !important; }
+    .airpods-max__image { margin-top: 24px; }
+
+    .story { padding: 64px 16px !important; }
+    .story__brand,
+    .loy__brand { font-size: 12px; letter-spacing: 0.12em; }
+    .story__title,
+    .loy__title,
+    .airtag-feature__title { font-size: clamp(36px, 11vw, 44px) !important; }
+    .story__title,
+    .loy__title,
+    .airpods-max__title,
+    .airtag-feature__title { overflow-wrap: break-word; }
+    .story__sub,
+    .loy__sub,
+    .airtag-feature__sub { font-size: 18px !important; }
+    .story__cta { margin-bottom: 42px !important; }
+
+    .trade-steps,
+    .loy__tiers,
+    .nums__inner { grid-template-columns: 1fr !important; }
+    .loy__tiers:hover .loy__tier { opacity: 1; }
+    .loy__tier { padding: 30px 20px; }
+    .loy__tier-bonus { font-size: 48px; }
+
+    .airtag-feature { padding: 64px 16px !important; }
+    .airtag-feature__copy,
+    .airtag-feature__copy .story__brand { text-align: center !important; }
+    .airtag-feature__cta { justify-content: center; }
+
+    .ftr { padding: 36px 16px 22px; }
+    .ftr__cols { grid-template-columns: 1fr; gap: 22px; }
+    .ftr__bottom { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="#" class="nav__logo">King<span class="gold">store</span></a>
+    <div class="nav__list">
+      <a href="#" class="nav__link">iPhone</a>
+      <a href="#" class="nav__link">Mac</a>
+      <a href="#" class="nav__link">iPad</a>
+      <a href="#" class="nav__link">Watch</a>
+      <a href="#" class="nav__link">AirPods</a>
+      <a href="#" class="nav__link">Trade-in</a>
+      <a href="#" class="nav__link">Сервис</a>
+      <a href="#" class="nav__link">Магазины</a>
+    </div>
+    <div class="nav__icons">
+      <a href="#" class="nav__icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a>
+      <a href="#" class="nav__icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h2l3 14h11l3-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero hero--dark">
+  <div class="hero__eyebrow">Новинка</div>
+  <h1 class="hero__title">iPhone 16 <span class="gold">Pro</span></h1>
+  <p class="hero__sub">Сделано из&nbsp;титана. Сделано <span class="gold">с&nbsp;душой</span>.</p>
+  <div class="hero__price">
+    От <strong>119&nbsp;990&nbsp;₽</strong> <span class="small">или 9&nbsp;999&nbsp;₽/мес × 12&nbsp;месяцев<sup>1</sup></span>
+  </div>
+  <div class="hero__cta">
+    <button class="btn-pill" style="background-color: rgb(200, 150, 50)">Купить</button>
+    <a href="#" class="btn-link-blue">Подробнее</a>
+  </div>
+  <div class="hero__visual">
+    <div class="hero__carousel">
+      <button class="hero__arrow hero__arrow--prev" id="heroPrev" aria-label="Предыдущий">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 L5 8 L10 13"/></svg>
+      </button>
+      <button class="hero__arrow hero__arrow--next" id="heroNext" aria-label="Следующий">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3 L11 8 L6 13"/></svg>
+      </button>
+      <div class="hero__slides" id="heroSlides">
+        <div class="hero__slide hero__slide--desert active" data-color="Пустынный титан"><img src="product-photos/iphone-16-pro-max/21-apple-iphone-16-pro-hero-240909-lp.jpg" alt="iPhone 16 Pro Пустынный титан"></div>
+        <div class="hero__slide hero__slide--colors" data-color="Все цвета"><img src="product-photos/iphone-16-pro-max/15-apple-iphone-16-pro-finish-lineup-240909-big.jpg" alt="iPhone 16 Pro все цвета"></div>
+        <div class="hero__slide hero__slide--close" data-color="Крупный план"><img src="product-photos/iphone-16-pro-max.jpg" alt="Крупный план iPhone 16 Pro"></div>
+      </div>
+      <div class="hero__color-name" id="heroColorName">Пустынный титан</div>
+      <div class="hero__dots" id="heroDots">
+        <button class="hero__dot active" data-i="0" aria-label="1"></button>
+        <button class="hero__dot" data-i="1" aria-label="2"></button>
+        <button class="hero__dot" data-i="2" aria-label="3"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TILES 2x2 -->
+<section class="tiles">
+
+  <article class="tile">
+    <div class="tile__brand">Mac</div>
+    <h2 class="tile__title">MacBook Air</h2>
+    <p class="tile__sub"><span class="tile__subline">Лёгкий, но <span class="gold" style="color: var(--gold)">впечатляющий</span>.</span></p>
+    <p class="tile__price">От 99&nbsp;990&nbsp;₽</p>
+    <div class="tile__cta">
+      <button class="btn-pill">Купить</button>
+      <a href="#" class="btn-link-blue">Подробнее</a>
+    </div>
+    <div class="tile__visual"><img src="product-photos/macbook-air-m5.png" alt="MacBook Air M5" class="product-photo tile-photo--mac"></div>
+  </article>
+
+  <article class="tile tile--dark">
+    <div class="tile__brand">iPhone 16 Pro</div>
+    <h2 class="tile__title">iPhone 16 Pro</h2>
+    <p class="tile__sub" style="color: rgba(255,255,255,0.7)"><span class="tile__subline">Премиум в руке.</span></p>
+    <p class="tile__price">От 119&nbsp;990&nbsp;₽</p>
+    <div class="tile__cta">
+      <button class="btn-pill">Купить</button>
+      <a href="#" class="btn-link-blue" style="color: var(--gold)">Подробнее</a>
+    </div>
+    <div class="tile__visual"><img src="product-photos/iphone-16-pro-max/card-hero.jpg" alt="iPhone 16 Pro" class="product-photo tile-photo--iphone"></div>
+  </article>
+
+  <article class="tile">
+    <div class="tile__brand">AirPods</div>
+    <h2 class="tile__title">AirPods Pro 3</h2>
+    <p class="tile__sub"><span class="tile__subline">Тишина по&nbsp;нажатию.</span></p>
+    <p class="tile__price">От 24&nbsp;990&nbsp;₽</p>
+    <div class="tile__cta">
+      <button class="btn-pill">Купить</button>
+      <a href="#" class="btn-link-blue">Подробнее</a>
+    </div>
+    <div class="tile__visual"><img src="product-photos/airpods-pro-3.png" alt="AirPods Pro 3" class="product-photo tile-photo--airpods photo-blend"></div>
+  </article>
+
+  <article class="tile">
+    <div class="tile__brand">iPad</div>
+    <h2 class="tile__title">iPad Air M4</h2>
+    <p class="tile__sub"><span class="tile__subline">Сверхбыстрый. <span style="color: var(--gold)">Сверхтонкий.</span></span></p>
+    <p class="tile__price">От 64&nbsp;990&nbsp;₽</p>
+    <div class="tile__cta">
+      <button class="btn-pill">Купить</button>
+      <a href="#" class="btn-link-blue">Подробнее</a>
+    </div>
+    <div class="tile__visual"><img src="product-photos/ipad-air-13-m4.png" alt="iPad Air M4" class="product-photo tile-photo--ipad"></div>
+  </article>
+
+</section>
+
+<!-- STORY: AirPods Max — full-bleed photo hero -->
+<section class="airpods-max" style="background: #9DB6C4; padding: 0; overflow: hidden; position: relative; min-height: 600px; display: flex; align-items: center;">
+  <div class="airpods-max__photo" style="position: absolute; inset: 0; background: url('product-photos/airpods-max-2/07-audio-airpod-max.jpg') right center/cover no-repeat;"></div>
+  <div class="airpods-max__shade" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(157,182,196,0.96) 0%, rgba(157,182,196,0.82) 34%, rgba(157,182,196,0) 64%);"></div>
+  <div class="airpods-max__inner" style="position: relative; z-index: 2; max-width: 1024px; margin: 0 auto; padding: 80px 22px; width: 100%;">
+    <div class="airpods-max__copy" style="max-width: 480px;">
+      <div class="airpods-max__brand" style="font-size: 14px; font-weight: 600; letter-spacing: 0.16em; color: #1D1D1F; text-transform: uppercase; margin-bottom: 10px; opacity: 0.7;">AirPods Max</div>
+      <h2 class="airpods-max__title" style="font-size: 64px; font-weight: 600; line-height: 1.05; letter-spacing: -0.025em; color: #1D1D1F; margin-bottom: 18px;">Звук, ради которого <span style="color: var(--gold);">останавливаешься</span>.</h2>
+      <p class="airpods-max__sub" style="font-size: 21px; color: #1D1D1F; line-height: 1.3; margin-bottom: 28px; opacity: 0.85;">Hi-Fi&nbsp;звук. Активное шумоподавление. Адаптивный звук на&nbsp;каждый момент.</p>
+      <div class="airpods-max__cta" style="display: flex; gap: 28px; align-items: center;">
+        <button class="btn-pill">Купить от&nbsp;58&nbsp;990&nbsp;₽</button>
+        <a href="#" class="btn-link-blue">Подробнее</a>
+      </div>
+    </div>
+    <img class="airpods-max__image" src="product-photos/airpods-max-2/07-audio-airpod-max.jpg" alt="AirPods Max">
+  </div>
+</section>
+
+<!-- STORY: Trade-in -->
+<section class="story" style="padding: 110px 22px 80px;">
+  <div class="story__brand">Trade&#8209;in от&nbsp;Kingstore</div>
+  <h2 class="story__title">Сдайте старый.<br>Возьмите <span class="gold">новый</span>.</h2>
+  <p class="story__sub">Скидка до&nbsp;80% от&nbsp;стоимости старого устройства — за&nbsp;15&nbsp;минут в&nbsp;любом из&nbsp;175&nbsp;магазинов.</p>
+  <div class="story__cta" style="margin-bottom: 64px;">
+    <button class="btn-pill">Оценить устройство</button>
+    <a href="#" class="btn-link-blue">Условия программы</a>
+  </div>
+  <div class="trade-steps" style="max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border-radius: 18px; overflow: hidden;">
+    <div class="trade-step" style="background: var(--white); padding: 36px 24px; text-align: left;">
+      <div style="font-size: 13px; color: var(--gold); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px;">01</div>
+      <div style="font-size: 18px; font-weight: 600; color: var(--txt); margin-bottom: 8px; letter-spacing: -0.01em;">Оцените</div>
+      <div style="font-size: 13px; color: var(--txt-2); line-height: 1.5;">Заполните форму онлайн или зайдите в магазин</div>
+    </div>
+    <div class="trade-step" style="background: var(--white); padding: 36px 24px; text-align: left;">
+      <div style="font-size: 13px; color: var(--gold); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px;">02</div>
+      <div style="font-size: 18px; font-weight: 600; color: var(--txt); margin-bottom: 8px; letter-spacing: -0.01em;">Подтвердите</div>
+      <div style="font-size: 13px; color: var(--txt-2); line-height: 1.5;">Наш эксперт проверит устройство за 15 минут</div>
+    </div>
+    <div class="trade-step" style="background: var(--white); padding: 36px 24px; text-align: left;">
+      <div style="font-size: 13px; color: var(--gold); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px;">03</div>
+      <div style="font-size: 18px; font-weight: 600; color: var(--txt); margin-bottom: 8px; letter-spacing: -0.01em;">Получите скидку</div>
+      <div style="font-size: 13px; color: var(--txt-2); line-height: 1.5;">Сумма сразу отнимается от нового iPhone</div>
+    </div>
+    <div class="trade-step" style="background: var(--white); padding: 36px 24px; text-align: left;">
+      <div style="font-size: 13px; color: var(--gold); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px;">04</div>
+      <div style="font-size: 18px; font-weight: 600; color: var(--txt); margin-bottom: 8px; letter-spacing: -0.01em;">Заберите новый</div>
+      <div style="font-size: 13px; color: var(--txt-2); line-height: 1.5;">С рассрочкой 0% или полной оплатой</div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="nums">
+  <div class="nums__inner">
+    <div class="nums__cell"><div class="nums__num"><span class="gold">175</span><span style="font-size: 0.55em; color: var(--txt-2)">+</span></div><div class="nums__lab">Магазинов в&nbsp;РФ</div></div>
+    <div class="nums__cell"><div class="nums__num">5<span style="font-size: 0.4em; color: var(--txt-2); margin-left: 6px;">лет</span></div><div class="nums__lab">Гарантия Kingstore</div></div>
+    <div class="nums__cell"><div class="nums__num">11<span style="font-size: 0.4em; color: var(--txt-2); margin-left: 6px;">лет</span></div><div class="nums__lab">На рынке Apple</div></div>
+    <div class="nums__cell"><div class="nums__num">0<span style="font-size: 0.55em; color: var(--txt-2)">%</span></div><div class="nums__lab">Рассрочка до&nbsp;24&nbsp;мес.</div></div>
+  </div>
+</section>
+
+<!-- LOYALTY -->
+<section class="loy">
+  <div class="loy__inner">
+    <div class="loy__brand">Программа лояльности</div>
+    <h2 class="loy__title">Возвращаем до&nbsp;<span class="gold">7%</span><br>с&nbsp;каждой покупки.</h2>
+    <p class="loy__sub">Бонусами, которые работают как деньги. Без подписок и&nbsp;условий.</p>
+    <div class="loy__tiers">
+      <div class="loy__tier">
+        <div class="loy__tier-name">Welcome</div>
+        <div class="loy__tier-bonus">2%</div>
+        <div class="loy__tier-cb">от 0&nbsp;₽</div>
+      </div>
+      <div class="loy__tier">
+        <div class="loy__tier-name">Silver</div>
+        <div class="loy__tier-bonus">3%</div>
+        <div class="loy__tier-cb">от 50&nbsp;000&nbsp;₽ за&nbsp;год</div>
+      </div>
+      <div class="loy__tier">
+        <div class="loy__tier-name">Gold</div>
+        <div class="loy__tier-bonus">5%</div>
+        <div class="loy__tier-cb">от 200&nbsp;000&nbsp;₽ за&nbsp;год</div>
+      </div>
+      <div class="loy__tier">
+        <div class="loy__tier-name">Platinum</div>
+        <div class="loy__tier-bonus">7%</div>
+        <div class="loy__tier-cb">от 500&nbsp;000&nbsp;₽ за&nbsp;год</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY: Найди свой — iPhone + AirTag -->
+<section class="airtag-feature" style="background: var(--white); padding: 110px 22px;">
+  <div class="airtag-feature__inner" style="max-width: 1024px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center;">
+    <div class="airtag-feature__copy">
+      <div class="story__brand" style="text-align: left;">Найди свой</div>
+      <h2 class="airtag-feature__title" style="font-size: 56px; font-weight: 600; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 18px;">Ничего не&nbsp;<span class="gold">потеряется</span>.</h2>
+      <p class="airtag-feature__sub" style="font-size: 21px; color: var(--txt-2); line-height: 1.3; letter-spacing: -0.012em; margin-bottom: 28px;">AirTag, iPhone, AirPods — связь со&nbsp;всеми вещами в&nbsp;одной сети «Локатор». Точно. Незаметно. Безопасно.</p>
+      <div class="airtag-feature__cta" style="display: flex; gap: 28px; align-items: center;">
+        <button class="btn-pill">AirTag от&nbsp;3&nbsp;490&nbsp;₽</button>
+        <a href="#" class="btn-link-blue">Как работает</a>
+      </div>
+    </div>
+    <div class="airtag-feature__media" style="display: grid; place-items: center;">
+      <img src="product-photos/airtag-4/05-airtag-findmy-202601.jpg" alt="AirTag и приложение Локатор" class="product-photo" style="max-width: 420px; border-radius: 14px;">
+    </div>
+  </div>
+</section>
+
+<!-- STORY 2: stores -->
+<section class="story" style="background: var(--bg-2); padding: 110px 22px 80px;">
+  <div class="story__brand">175 магазинов в&nbsp;82 регионах</div>
+  <h2 class="story__title">Зайдите. <span class="gold">Потрогайте</span>.<br>Заберите сегодня.</h2>
+  <p class="story__sub">Сеть № 1 по&nbsp;технике Apple в&nbsp;России. Магазин Kingstore — рядом, где&nbsp;бы вы&nbsp;ни&nbsp;были.</p>
+  <div class="story__cta" style="margin-bottom: 64px;">
+    <button class="btn-pill btn-pill--dark">Найти магазин</button>
+    <a href="#" class="btn-link-blue">Все города</a>
+  </div>
+  <div class="stores-grid" style="max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+    <div class="store-card" style="background: var(--white); border-radius: 18px; padding: 32px 28px; text-align: left;">
+      <div style="font-size: 13px; color: var(--gold); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px;">Москва</div>
+      <div style="font-size: 21px; font-weight: 600; color: var(--txt); margin-bottom: 6px; letter-spacing: -0.012em;">42 магазина</div>
+      <div style="font-size: 13px; color: var(--txt-2); line-height: 1.5; margin-bottom: 18px;">Премиум-салоны в ЦУМ, Авиапарке, Депо и всех Кадаши</div>
+      <a href="#" class="btn-link-blue" style="font-size: 14px;">На карте</a>
+    </div>
+    <div class="store-card" style="background: var(--white); border-radius: 18px; padding: 32px 28px; text-align: left;">
+      <div style="font-size: 13px; color: var(--gold); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px;">Санкт-Петербург</div>
+      <div style="font-size: 21px; font-weight: 600; color: var(--txt); margin-bottom: 6px; letter-spacing: -0.012em;">18 магазинов</div>
+      <div style="font-size: 13px; color: var(--txt-2); line-height: 1.5; margin-bottom: 18px;">Невский пр. · Галерия · Мега Парнас · Рио Октябрьский</div>
+      <a href="#" class="btn-link-blue" style="font-size: 14px;">На карте</a>
+    </div>
+    <div class="store-card" style="background: var(--white); border-radius: 18px; padding: 32px 28px; text-align: left;">
+      <div style="font-size: 13px; color: var(--gold); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px;">+ 80 городов</div>
+      <div style="font-size: 21px; font-weight: 600; color: var(--txt); margin-bottom: 6px; letter-spacing: -0.012em;">115 магазинов</div>
+      <div style="font-size: 13px; color: var(--txt-2); line-height: 1.5; margin-bottom: 18px;">От Калининграда до Владивостока, в каждом МИЛЛИОННИКе</div>
+      <a href="#" class="btn-link-blue" style="font-size: 14px;">Список городов</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ftr">
+  <div class="ftr__inner">
+    <div class="ftr__top">
+      <p>1. Рассрочка предоставляется банком-партнёром. Сумма ежемесячного платежа рассчитана исходя из цены 119&nbsp;990&nbsp;₽ при сроке 12&nbsp;месяцев.</p>
+      <p style="margin-top: 8px;">Цены и&nbsp;наличие могут изменяться. Kingstore — официальный реселлер Apple в&nbsp;России с&nbsp;2014&nbsp;года.</p>
+    </div>
+    <div class="ftr__cols">
+      <div class="ftr__col">
+        <div class="ftr__col-title">Магазин</div>
+        <ul>
+          <li><a href="#">Найти магазин</a></li>
+          <li><a href="#">Покупка по&nbsp;телефону</a></li>
+          <li><a href="#">Trade-in</a></li>
+          <li><a href="#">Финансирование</a></li>
+          <li><a href="#">Заказы</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <div class="ftr__col-title">Каталог</div>
+        <ul>
+          <li><a href="#">iPhone</a></li>
+          <li><a href="#">Mac</a></li>
+          <li><a href="#">iPad</a></li>
+          <li><a href="#">Apple Watch</a></li>
+          <li><a href="#">AirPods</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <div class="ftr__col-title">Сервис</div>
+        <ul>
+          <li><a href="#">Гарантия 5&nbsp;лет</a></li>
+          <li><a href="#">Ремонт</a></li>
+          <li><a href="#">Поддержка</a></li>
+          <li><a href="#">Доставка</a></li>
+          <li><a href="#">Возврат</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <div class="ftr__col-title">Kingstore</div>
+        <ul>
+          <li><a href="#">О компании</a></li>
+          <li><a href="#">Карьера</a></li>
+          <li><a href="#">Партнёрам</a></li>
+          <li><a href="#">B2B</a></li>
+          <li><a href="#">Пресса</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <div class="ftr__col-title">Контакты</div>
+        <ul>
+          <li><a href="#">8&nbsp;800&nbsp;511-22-44</a></li>
+          <li><a href="mailto:support@kingstore.link">support@kingstore.link</a></li>
+          <li><a href="#">9:00–22:00&nbsp;МСК</a></li>
+          <li><a href="#">Telegram</a></li>
+          <li><a href="#">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <div>Copyright © 2014–2026 Kingstore. Все права защищены.</div>
+      <div class="ftr__legal">
+        <a href="#">Политика</a>
+        <a href="#">Куки</a>
+        <a href="#">Условия</a>
+        <a href="#">Карта сайта</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hero carousel
+  (function() {
+    const slides = document.querySelectorAll('#heroSlides .hero__slide');
+    const dots = document.querySelectorAll('#heroDots .hero__dot');
+    const colorName = document.getElementById('heroColorName');
+    let i = 0;
+    function go(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('active', k === i));
+      dots.forEach((d, k) => d.classList.toggle('active', k === i));
+      if (colorName) colorName.textContent = slides[i].dataset.color;
+    }
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    document.getElementById('heroPrev').addEventListener('click', () => go(i - 1));
+    document.getElementById('heroNext').addEventListener('click', () => go(i + 1));
+    setInterval(() => go(i + 1), 5000);
+  })();
+</script>
+
+</body>
+</html>
